@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  release:
+    name: Publish Release Assets
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Prepare Release Assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          VERSION="${GITHUB_REF_NAME#v}"
+          DIST_DIR="color_mode"
+          ARCHIVE_NAME="roundcube-color-mode-${VERSION}.tar.gz"
+
+          rm -rf "${DIST_DIR}"
+          mkdir -p "${DIST_DIR}/localization"
+
+          cp color_mode.php color_mode.js composer.json LICENSE README.md "${DIST_DIR}/"
+          cp localization/*.inc "${DIST_DIR}/localization/"
+
+          tar -czf "${ARCHIVE_NAME}" "${DIST_DIR}"
+
+          echo "ARCHIVE_NAME=${ARCHIVE_NAME}" >> "${GITHUB_ENV}"
+
+      - name: Upload Release Assets
+        uses: softprops/action-gh-release@b4309332981a82ec1c5618f44dd2e27cc8bfbfda # v3
+        with:
+          files: ${{ env.ARCHIVE_NAME }}
+          generate_release_notes: true
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-') }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

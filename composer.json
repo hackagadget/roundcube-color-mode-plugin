@@ -1,0 +1,32 @@
+{
+    "name": "hackagadget/roundcube-color-mode",
+    "type": "roundcube-plugin",
+    "description": "Generic light/dark/auto color mode preferences for Roundcube skins that advertise dark mode support.",
+    "keywords": [
+        "roundcube",
+        "plugin",
+        "dark-mode",
+        "color-mode"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Stephen J. Kiernan"
+        }
+    ],
+    "homepage": "https://github.com/hackagadget/roundcube-color-mode-plugin/",
+    "require": {
+        "php": ">=7.3.0",
+        "roundcube/plugin-installer": "~0.3.5"
+    },
+    "autoload": {
+        "classmap": [
+            "color_mode.php"
+        ]
+    },
+    "extra": {
+        "roundcube": {
+            "plugin-name": "color_mode"
+        }
+    }
+}
